@@ -1,0 +1,63 @@
+// The words the status page's script writes, in German and English (rule 6). The static texts are in the two HTML files.
+// scripts/test/status-page.test.mjs holds both languages to the same keys.
+
+export const TEXT = {
+  de: {
+    locale: 'de-DE',
+    state: { operational: 'In Betrieb', maintenance: 'Wartung', degraded: 'Eingeschränkt', outage: 'Ausfall' },
+    step: { investigating: 'Untersuchung', identified: 'Ursache gefunden', monitoring: 'Beobachtung', resolved: 'Behoben' },
+    component: { app: 'App', login: 'Anmeldung', mail: 'E-Mail-Eingang' },
+    allOperational: 'Alle Dienste in Betrieb',
+    headline: {
+      maintenance: (names) => `Wartung: ${names}`,
+      degraded: (names) => `Eingeschränkt: ${names}`,
+      outage: (names) => `Störung: ${names}`,
+    },
+    othersOperational: 'alle anderen Dienste laufen',
+    lastUpdate: (time) => `Zuletzt aktualisiert ${time}`,
+    noUpdate: 'Keine Störungen gemeldet',
+    reloads: 'Die Seite lädt jede Minute neu.',
+    unavailable: 'Der Stand lässt sich gerade nicht laden. Die Seite versucht es jede Minute erneut.',
+    stale: (time) => `Der Stand lässt sich gerade nicht neu laden. Angezeigt ist der Stand von ${time}.`,
+    available: (percent) => `${percent} % verfügbar`,
+    historyLabel: (name, percent, days, bad) =>
+      `${name}: ${percent} % verfügbar in den letzten ${days} Tagen, ${bad === 1 ? 'ein Tag' : `${bad} Tage`} mit Störung oder Wartung`,
+    day: (date, state) => `${date}: ${state}`,
+    current: 'Aktuelle Vorfälle',
+    upcoming: 'Angekündigt',
+    recent: 'Vorfälle der letzten 14 Tage',
+    since: (time) => `seit ${time}`,
+    from: (time) => `ab ${time}`,
+    span: (start, end) => `${start} bis ${end}`,
+    affects: (names) => `Betrifft: ${names}`,
+  },
+  en: {
+    locale: 'en-GB',
+    state: { operational: 'Operational', maintenance: 'Maintenance', degraded: 'Degraded', outage: 'Outage' },
+    step: { investigating: 'Investigating', identified: 'Identified', monitoring: 'Monitoring', resolved: 'Resolved' },
+    component: { app: 'App', login: 'Sign-in', mail: 'Mail intake' },
+    allOperational: 'All services operational',
+    headline: {
+      maintenance: (names) => `Maintenance: ${names}`,
+      degraded: (names) => `Degraded: ${names}`,
+      outage: (names) => `Outage: ${names}`,
+    },
+    othersOperational: 'all other services are running',
+    lastUpdate: (time) => `Last updated ${time}`,
+    noUpdate: 'No incidents reported',
+    reloads: 'This page reloads every minute.',
+    unavailable: 'The status can’t be loaded right now. This page tries again every minute.',
+    stale: (time) => `The status can’t be reloaded right now. Shown is the status as of ${time}.`,
+    available: (percent) => `${percent} % available`,
+    historyLabel: (name, percent, days, bad) =>
+      `${name}: ${percent} % available in the last ${days} days, ${bad === 1 ? 'one day' : `${bad} days`} with an incident or maintenance`,
+    day: (date, state) => `${date}: ${state}`,
+    current: 'Current incidents',
+    upcoming: 'Announced',
+    recent: 'Incidents in the last 14 days',
+    since: (time) => `since ${time}`,
+    from: (time) => `from ${time}`,
+    span: (start, end) => `${start} to ${end}`,
+    affects: (names) => `Affects: ${names}`,
+  },
+};

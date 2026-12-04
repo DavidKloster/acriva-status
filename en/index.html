@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acriva Status</title>
+<meta name="description" content="The current state of the Acriva app, sign-in and mail intake, with the incidents of the last days.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="de" href="https://status.acriva.de/">
+<link rel="alternate" hreflang="en" href="https://status.acriva.de/en/">
+<link rel="stylesheet" href="../assets/status.css">
+<script type="module" src="../assets/status.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://acriva.de/en/" aria-label="Acriva">
+    <svg class="mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="mark__paper" x="22" y="2" width="38" height="44" rx="6" stroke-width="3.5"/><rect class="mark__paper" x="13" y="10" width="38" height="44" rx="6" stroke-width="3.5"/><rect class="mark__ink" x="4" y="18" width="40" height="44" rx="7"/><circle class="mark__cut" cx="23" cy="42" r="8" fill="none" stroke-width="5"/><path class="mark__cut" d="M31 32V52" fill="none" stroke-width="5"/></svg>
+    <span class="brand__word">acriva</span>
+  </a>
+  <span class="top__label">Status</span>
+  <span class="top__space"></span>
+  <a class="top__app" href="https://app.acriva.de/">Go to sign-in</a>
+  <div class="lang" role="group" aria-label="Language">
+    <a href="../" hreflang="de" lang="de">DE</a>
+    <span aria-current="true" lang="en">EN</span>
+  </div>
+</header>
+
+<main class="page">
+  <div id="summary" class="summary summary--loading" role="status" aria-live="polite">
+    <span class="summary__dot" aria-hidden="true"></span>
+    <div>
+      <h1 id="summary-title" class="summary__title">Loading the status…</h1>
+      <p id="summary-note" class="summary__note"></p>
+    </div>
+  </div>
+  <noscript><p class="notice">This page needs JavaScript to load the current status. The status as a file is at <a href="../status.json">status.json</a>.</p></noscript>
+
+  <section id="services" class="services" aria-labelledby="services-title" data-ago90="90 days ago" data-ago30="30 days ago" data-today="today">
+    <h2 id="services-title" class="services__title">Services</h2>
+    <ul id="services-list" class="services__list"></ul>
+    <p class="services__note">The Acriva team enters incidents and maintenance here. Availability counts the outages entered in the last 90 days.</p>
+  </section>
+
+  <section id="current" class="incidents" hidden></section>
+  <section id="upcoming" class="incidents" hidden></section>
+  <section id="recent" class="incidents" hidden></section>
+
+  <section class="support" aria-labelledby="support-title">
+    <svg class="support__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
+    <div>
+      <h2 id="support-title" class="support__title">Support hours</h2>
+      <p><span data-support="hours">Mon–Fri, 9 am–5 pm (German time)</span> · <span data-support="answer">We usually answer within one business day</span></p>
+      <p class="support__sub">In the app: Help › Report a problem. By email: <a href="mailto:support@acriva.de">support@acriva.de</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© Acriva</span>
+  <a href="https://acriva.de/en/imprint.html">Imprint</a>
+  <a href="https://acriva.de/en/privacy.html">Privacy</a>
+</footer>
+</body>
+</html>
